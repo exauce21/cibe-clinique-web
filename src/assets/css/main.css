@@ -385,8 +385,8 @@ main:focus {
 
 /* ---------- Barre supérieure ---------- */
 .topbar {
-  background: var(--ink);
-  color: #c9d9ee;
+  background: #dbf6e9;
+  color: #2c2c2c;
   font-size: var(--fs-sm);
 }
 .topbar__inner {
@@ -397,7 +397,7 @@ main:focus {
   min-height: 42px;
 }
 .topbar a {
-  color: var(--white);
+  color: #2c2c2c;;
   text-decoration: none;
 }
 .topbar__urgent {
@@ -1297,8 +1297,6 @@ body.has-search .site-header {
 /* ---------- Sections ---------- */
 .section {
   padding-block: var(--space-section);
-  margin: var(--section-gap);
-  border-radius: var(--section-radius);
 }
 .section--sky {
   background: var(--sky);
@@ -1362,9 +1360,7 @@ body.has-search .site-header {
 /* ---------- Héros (accueil) ---------- */
 .hero {
   position: relative;
-  margin: var(--section-gap);
   padding-top: clamp(2.5rem, 6vw, 5rem);
-  border-radius: var(--section-radius);
   background: #003A76;
   background: linear-gradient(117deg, rgba(0, 58, 118, 1) 29%, rgba(0, 92, 213, 1) 100%);
   overflow: hidden;
