@@ -311,36 +311,3 @@
     </div>
   </div>
 </section>
-
-<section class="section section--sky" aria-labelledby="trouver-title">
-  <div class="container">
-    <div class="visit">
-      <div class="visit__info">
-        <p class="eyebrow">Accès</p>
-        <h2 id="trouver-title">Nous trouver</h2>
-        <p class="lead">À {{site.district}}, facilement accessible depuis le centre de {{site.city}}.</p>
-        <ul class="contact-list" role="list">
-          <li>
-            <span class="contact-list__icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
-            <span><small>Adresse</small>{{site.street}}, {{site.district}}<br>{{site.city}}, {{site.country}}</span>
-          </li>
-          <li>
-            <span class="contact-list__icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
-            <span><small>Téléphone</small><a href="tel:{{site.phoneHref}}">{{site.phone}}</a><br><a href="tel:{{site.phone2Href}}">{{site.phone2}}</a></span>
-          </li>
-          <li>
-            <span class="contact-list__icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
-            <span><small>E-mail</small><a href="mailto:{{site.email}}">{{site.email}}</a></span>
-          </li>
-        </ul>
-        <div class="visit__actions">
-          <a class="btn btn--primary" href="contact.html#rendez-vous">Prendre rendez-vous</a>
-          <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query={{site.mapQuery}}" target="_blank" rel="noopener">Ouvrir dans Google Maps <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-      <div class="visit__map">
-        <iframe data-src="https://maps.google.com/maps?q={{site.mapQuery}}&amp;z=15&amp;output=embed" title="Plan d'accès à CiBé Clinique" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </div>
-  </div>
-</section>
