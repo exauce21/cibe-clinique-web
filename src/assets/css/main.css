@@ -1284,65 +1284,102 @@ body.has-search .site-header {
   }
 }
 
-/* Barre « Faire un don » */
+/* Barre « Faire un don » : texte sur deux lignes + lien sans fond */
+.topbar--don .topbar__inner {
+  min-height: 84px;
+  padding-block: 0.6rem;
+}
 .topbar__don {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.85rem;
   min-width: 0;
 }
 .topbar__heart {
   display: grid;
   flex: none;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--mint);
   color: var(--ink);
   animation: beat 1.6s ease-in-out infinite;
 }
 .topbar__heart .icon {
-  width: 0.9rem;
-  height: 0.9rem;
+  width: 1.15rem;
+  height: 1.15rem;
 }
 @keyframes beat {
   0%, 40%, 100% { transform: scale(1); }
-  20% { transform: scale(1.15); }
+  20% { transform: scale(1.12); }
+}
+.topbar__don-txt {
+  display: grid;
+  gap: 0.1rem;
+  line-height: 1.3;
 }
 .topbar__don strong {
+  font-size: 1.0625rem;
   font-weight: 700;
   color: var(--ink);
+}
+.topbar__don-more {
+  font-size: var(--fs-sm);
 }
 .topbar .topbar__cta {
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 30px;
-  padding: 0.2rem 0.95rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--white);
-  font-weight: 600;
-  transition: background-color 0.2s ease;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.topbar__cta span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.3s var(--ease);
 }
 .topbar .topbar__cta:hover {
-  background: var(--blue);
+  color: var(--blue);
+}
+.topbar__cta:hover span {
+  background-size: 0 1px;
+  background-position: 100% 100%;
 }
 .topbar__cta .icon {
-  width: 0.95rem;
-  height: 0.95rem;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
   transition: transform 0.2s var(--ease);
 }
 .topbar__cta:hover .icon {
   transform: translateX(3px);
 }
+@media (max-width: 480px) {
+  .topbar--don .topbar__inner {
+    min-height: 56px;
+  }
+  .topbar__don-more {
+    display: none;
+  }
+  .topbar__heart {
+    width: 32px;
+    height: 32px;
+  }
+  .topbar__don strong {
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+  }
+}
 
 @media (max-width: 700px) {
   .topbar__address,
-  .topbar__social,
-  .topbar__don-more {
+  .topbar__social {
     display: none;
   }
   .topbar__inner {
