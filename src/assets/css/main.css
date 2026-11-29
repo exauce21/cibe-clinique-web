@@ -3080,8 +3080,8 @@ body.has-search .site-header {
 /* ---------- Pied de page ---------- */
 .site-footer {
   position: relative;
-  margin: var(--section-gap);
-  border-radius: var(--section-radius);
+  
+
   background: var(--ink-deep);
   color: #b9cce6;
   font-size: var(--fs-sm);
