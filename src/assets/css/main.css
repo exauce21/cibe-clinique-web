@@ -1284,13 +1284,69 @@ body.has-search .site-header {
   }
 }
 
+/* Barre « Faire un don » */
+.topbar__don {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.topbar__heart {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--ink);
+  animation: beat 1.6s ease-in-out infinite;
+}
+.topbar__heart .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+@keyframes beat {
+  0%, 40%, 100% { transform: scale(1); }
+  20% { transform: scale(1.15); }
+}
+.topbar__don strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+.topbar .topbar__cta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 30px;
+  padding: 0.2rem 0.95rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+.topbar .topbar__cta:hover {
+  background: var(--blue);
+}
+.topbar__cta .icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  transition: transform 0.2s var(--ease);
+}
+.topbar__cta:hover .icon {
+  transform: translateX(3px);
+}
+
 @media (max-width: 700px) {
   .topbar__address,
-  .topbar__social {
+  .topbar__social,
+  .topbar__don-more {
     display: none;
   }
   .topbar__inner {
-    justify-content: center;
+    justify-content: space-between;
   }
 }
 
@@ -3431,5 +3487,109 @@ body.has-search .site-header {
   }
   a {
     color: #000;
+  }
+}
+
+/* ---------- Page « Faire un don » ---------- */
+.don-uses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+.don-use {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--r-lg);
+  background: var(--sky);
+}
+.don-use--mint {
+  background: var(--mint-soft);
+}
+.don-use--sun {
+  background: var(--sun-soft);
+}
+.don-use__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--mint);
+}
+.don-use__icon .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.don-use h3 {
+  font-size: var(--fs-lg, 1.35rem);
+}
+.don-use p {
+  margin-top: 0.6rem;
+  color: var(--ink);
+}
+.don-ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+.don-way {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.1rem 1.25rem 1.1rem 1.1rem;
+  border-radius: var(--r-lg);
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.don-way:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+.don-way__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--ink);
+}
+.don-way__icon .icon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.don-way__txt {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.don-way__txt span {
+  overflow-wrap: anywhere;
+  font-size: var(--fs-sm);
+  opacity: 0.8;
+}
+.don-way__go {
+  width: 1.2rem;
+  height: 1.2rem;
+  transition: transform 0.2s var(--ease);
+}
+.don-way:hover .don-way__go {
+  transform: translateX(3px);
+}
+@media (max-width: 900px) {
+  .don-uses,
+  .don-ways {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
