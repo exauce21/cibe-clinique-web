@@ -1,5 +1,18 @@
 <footer class="site-footer">
     <div class="container">
+      <!-- Bandeau d'accroche + actions -->
+      <div class="footer-hero">
+        <p class="footer-hero__title">Tous pour <span>notre santé.</span></p>
+        <div class="footer-hero__actions">
+          <a class="footer-urgent" href="tel:{{site.phoneHref}}">
+            <span class="footer-urgent__pulse" aria-hidden="true"></span>
+            <span class="footer-urgent__txt"><small>Urgences jour et nuit</small><strong>{{site.phone}}</strong></span>
+            <span class="footer-urgent__go" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
+          </a>
+          <a class="footer-rdv" href="contact.html#rendez-vous">Prendre rendez-vous <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+
       <div class="site-footer__top">
         <div class="site-footer__brand">
           <img src="assets/logo/logo-cibe-blanc.svg" alt="CiBé Clinique, tous pour notre santé" width="200" height="93" loading="lazy">
@@ -38,16 +51,20 @@
         <div class="site-footer__col site-footer__contact">
           <h2>Nous joindre</h2>
           <ul>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><a href="tel:{{site.phoneHref}}">{{site.phone}}</a><br><a href="tel:{{site.phone2Href}}">{{site.phone2}}</a></span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:{{site.email}}">{{site.email}}</a></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>{{site.street}}, {{site.district}}<br>{{site.city}}, {{site.country}}</span></li>
+            <li><span class="site-footer__ico" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span><span><a href="tel:{{site.phoneHref}}">{{site.phone}}</a><br><a href="tel:{{site.phone2Href}}">{{site.phone2}}</a></span></li>
+            <li><span class="site-footer__ico" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span><a href="mailto:{{site.email}}">{{site.email}}</a></li>
+            <li><span class="site-footer__ico" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span><span>{{site.street}}, {{site.district}}<br>{{site.city}}, {{site.country}}</span></li>
           </ul>
         </div>
       </div>
 
+      <!-- Grand logotype décoratif -->
+      <p class="footer-word" aria-hidden="true">CiBé Clinique</p>
+
       <div class="site-footer__bottom">
         <p>© {{site.year}} CiBé Clinique. Tous pour notre santé.</p>
         <p>En cas d'urgence vitale, rendez-vous directement à la clinique ou appelez le <a href="tel:{{site.phoneHref}}">{{site.phone}}</a>.</p>
+        <a class="footer-top" href="#contenu"><span>Haut de page</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </footer>
