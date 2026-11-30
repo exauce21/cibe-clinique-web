@@ -1,14 +1,10 @@
-  <div class="topbar">
+  <div class="topbar topbar--don">
     <div class="container topbar__inner">
-      <a class="topbar__urgent" href="tel:{{site.phoneHref}}">
-        <span class="pulse" aria-hidden="true"></span>
-        Urgences jour et nuit&nbsp;: <strong>{{site.phone}}</strong>
-      </a>
-      <p class="topbar__address">
-        <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-        {{site.street}}, {{site.district}}, {{site.city}}
+      <p class="topbar__don">
+        <span class="topbar__heart" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+        <span class="topbar__don-txt"><strong>Soutenez la clinique.</strong><span class="topbar__don-more">Votre don aide à soigner les familles de Bimbo et de Bangui.</span></span>
       </p>
-      
+      <a class="topbar__cta" href="don.html" data-nav="don"><span>Faire un don</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 

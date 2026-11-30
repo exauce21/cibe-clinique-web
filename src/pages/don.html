@@ -1,0 +1,83 @@
+<!--meta {
+  "title": "Faire un don | CiBé Clinique, Bangui",
+  "description": "Soutenez CiBé Clinique à Bimbo 2 : votre don aide à équiper la clinique et à soigner les familles qui en ont besoin. Contactez-nous pour faire un don.",
+  "nav": "don"
+} -->
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container page-hero__grid">
+    <div>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol role="list"><li><a href="index.html">Accueil</a></li><li><span aria-current="page">Faire un don</span></li></ol>
+      </nav>
+      <h1 id="page-title">Soutenez la santé des familles de Bimbo</h1>
+      <p class="lead">Chaque don, petit ou grand, aide la clinique à mieux s'équiper et à soigner celles et ceux qui en ont le plus besoin.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary btn--lg" href="#donner"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Faire un don</a>
+        <a class="btn btn--ghost btn--lg" href="tel:{{site.phoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{site.phone}}</a>
+      </div>
+    </div>
+    <div class="page-hero__media">
+      <img src="assets/img/mains-famille-1600.webp" srcset="assets/img/mains-famille-800.webp 800w, assets/img/mains-famille-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 560px" width="1600" height="1067" fetchpriority="high" alt="Des mains d'adultes et d'enfant réunies les unes sur les autres">
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="usage-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot dot--mint" aria-hidden="true"></span>Votre impact</p>
+      <h2 id="usage-title">À quoi sert votre don&nbsp;?</h2>
+      <p>Les dons sont consacrés aux besoins de la clinique et de ses patients.</p>
+    </div>
+    <ul class="don-uses" role="list">
+      <li class="don-use">
+        <span class="don-use__icon" aria-hidden="true"><svg class="icon"><use href="#i-stethoscope"/></svg></span>
+        <h3>Équiper la clinique</h3>
+        <p>Matériel médical, laboratoire et imagerie pour des diagnostics plus sûrs et plus rapides.</p>
+      </li>
+      <li class="don-use don-use--mint">
+        <span class="don-use__icon" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+        <h3>Soigner les plus démunis</h3>
+        <p>Aider les familles qui ne peuvent pas payer une consultation, un examen ou des médicaments.</p>
+      </li>
+      <li class="don-use don-use--sun">
+        <span class="don-use__icon" aria-hidden="true"><svg class="icon"><use href="#i-baby"/></svg></span>
+        <h3>Protéger mères et enfants</h3>
+        <p>Soutenir le suivi de grossesse, les accouchements et les soins aux nouveau-nés.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--sky" id="donner" aria-labelledby="donner-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot dot--blue" aria-hidden="true"></span>Faire un don</p>
+      <h2 id="donner-title">Comment faire un don</h2>
+      <p>Contactez-nous : l'équipe vous indique les moyens de paiement disponibles et répond à vos questions.</p>
+    </div>
+    <ul class="don-ways" role="list">
+      <li>
+        <a class="don-way" href="tel:{{site.phoneHref}}">
+          <span class="don-way__icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
+          <span class="don-way__txt"><strong>Par téléphone</strong><span>{{site.phone}}</span></span>
+          <svg class="icon don-way__go" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="don-way" href="mailto:{{site.email}}?subject=Faire%20un%20don%20%C3%A0%20CiB%C3%A9%20Clinique">
+          <span class="don-way__icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
+          <span class="don-way__txt"><strong>Par e-mail</strong><span>{{site.email}}</span></span>
+          <svg class="icon don-way__go" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="don-way" href="contact.html">
+          <span class="don-way__icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
+          <span class="don-way__txt"><strong>Sur place, à l'accueil</strong><span>{{site.street}}, {{site.district}}</span></span>
+          <svg class="icon don-way__go" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
