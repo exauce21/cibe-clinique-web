@@ -612,7 +612,6 @@ main:focus {
   padding-block: clamp(1.5rem, 3vw, 2.25rem);
   background: var(--white);
   border: 1px solid var(--line);
-  border-radius: 0 0 var(--r-xl) var(--r-xl);
   animation: drop 0.25s var(--ease);
 }
 .search-panel .container {
@@ -829,6 +828,12 @@ body.has-search .site-header {
   }
 }
 
+/* La barre de don reste visible au-dessus du voile (z-index 45) */
+.topbar {
+  position: relative;
+  z-index: 46;
+}
+
 /* Méga-menu « Nos services » : pleine largeur sous l'en-tête */
 @media (min-width: 981px) {
   .nav__list > li.nav__item--has-menu {
@@ -843,7 +848,6 @@ body.has-search .site-header {
   padding-block: clamp(1.75rem, 3vw, 2.5rem);
   background: var(--white);
   border-top: 1px solid var(--line);
-  border-radius: 0 0 var(--r-xl) var(--r-xl);
   animation: drop 0.25s var(--ease);
 }
 @keyframes drop {
@@ -950,7 +954,6 @@ body.has-search .site-header {
   align-items: flex-start;
   padding: 1.5rem;
   padding-top: 5rem;
-  border-radius: var(--r-lg);
   background: var(--mint);
   color: var(--ink);
 }
@@ -1036,7 +1039,6 @@ body.has-search .site-header {
   flex-direction: column;
   gap: 0.6rem;
   padding: 1.5rem;
-  border-radius: var(--r-lg);
   background: var(--sky);
 }
 .mega__aside .mega__title {
