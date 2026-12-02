@@ -418,3 +418,36 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   loop();
 })();
+
+/* ---------- Carrousel de cartes (section « Qu'est-ce qui vous amène ») ---------- */
+document.querySelectorAll('[data-carousel]').forEach((root) => {
+  const track = root.querySelector('[data-carousel-track]');
+  const prev = root.querySelector('[data-carousel-prev]');
+  const next = root.querySelector('[data-carousel-next]');
+  if (!track || !prev || !next) return;
+  const step = () => {
+    const slide = track.firstElementChild;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return slide ? slide.getBoundingClientRect().width + gap : track.clientWidth;
+  };
+  // Débord exact jusqu'au bord de la section (gère barre de défilement et zoom)
+  const section = root.closest('section');
+  const setBleed = () => {
+    if (!section) return;
+    const bleed = root.getBoundingClientRect().left - section.getBoundingClientRect().left;
+    track.style.setProperty('--bleed', `${Math.max(0, bleed)}px`);
+  };
+  setBleed();
+  track.scrollTo({ left: 0, behavior: 'instant' }); // repartir de la 1re carte
+  addEventListener('resize', setBleed);
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth - 2;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max;
+  };
+  prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+  next.addEventListener('click', () => track.scrollBy({ left: step() }));
+  track.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+});
