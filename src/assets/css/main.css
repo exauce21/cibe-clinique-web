@@ -2218,6 +2218,23 @@ body.has-search .site-header {
 .folder + .folder {
   margin-top: calc(-1 * var(--folder-step));
 }
+/* Pile : chaque dossier « réserve » sous lui la place des onglets suivants,
+   pour que tous restent collés jusqu'à l'arrivée du dernier (Spécialités),
+   qui ferme la pile ; ensuite l'ensemble défile d'un bloc. */
+@media (min-width: 861px) and (min-height: 721px) {
+  .folders {
+    --n: 7;
+  }
+  .folder {
+    margin-bottom: calc((var(--n) - 1 - var(--i)) * var(--folder-step));
+  }
+  .folder + .folder {
+    margin-top: calc((var(--i) - var(--n) - 1) * var(--folder-step));
+  }
+  .folder:not(:last-child) .folder__sheet {
+    min-height: var(--sheet-h, auto);
+  }
+}
 /* Onglet : trapèze aux côtés évasés, tous alignés au même endroit */
 .folder__tab {
   display: flex;
@@ -2269,8 +2286,8 @@ body.has-search .site-header {
 .folder__body p,
 .folder__body .checklist li { color: var(--folder-text); }
 .folder .checklist .icon { background: var(--folder-check); }
-.folder:nth-child(n + 5) .link-arrow { color: var(--white); }
-.folder:nth-child(n + 5) .checklist .icon { color: var(--mint); }
+.folder:is(:nth-child(5), :nth-child(6)) .link-arrow { color: var(--white); }
+.folder:is(:nth-child(5), :nth-child(6)) .checklist .icon { color: var(--mint); }
 .folder:nth-child(3) .link-arrow { color: var(--ink); }
 
 .folder__sheet {
@@ -2298,6 +2315,30 @@ body.has-search .site-header {
 }
 .folder:last-child .folder__sheet {
   padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* Dossier « Spécialités » : texte à gauche, spécialités en puces à droite */
+.folder:nth-child(7) {
+  --folder-bg: var(--white);
+  --folder-title: var(--ink);
+  --folder-text: var(--muted);
+}
+/* Même disposition que la section « Votre besoin » */
+.folder--specs .folder__sheet {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+/* Sur fond blanc, les puces blanches passent en bleu clair */
+.folder--specs .need-tags li:nth-child(4) .need-tag { --tag-bg: var(--sky-2); --tag-dot: var(--blue); }
+.folder--specs .need-tags li:nth-child(6) .need-tag { --tag-bg: var(--sky); }
+.folder--specs .need-tags li:nth-child(7) .need-tag { --tag-bg: var(--sun-soft); --tag-dot: var(--sun); }
+@media (max-width: 860px) {
+  .folder--specs .folder__sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Écrans bas ou étroits : pas d'empilement (le contenu ne tiendrait pas) */
