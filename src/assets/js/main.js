@@ -458,7 +458,7 @@ document.querySelectorAll('[data-carousel]').forEach((root) => {
 (() => {
   const root = document.querySelector('.folders');
   if (!root) return;
-  const sheets = [...root.querySelectorAll('.folder:not(:last-child) .folder__sheet')];
+  const sheets = [...root.querySelectorAll('.folder__sheet')];
   const mq = matchMedia('(min-width: 861px) and (min-height: 721px)');
   const equalize = () => {
     root.style.removeProperty('--sheet-h');

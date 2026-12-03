@@ -393,6 +393,8 @@ main:focus {
 
 /* ---------- Barre supérieure ---------- */
 .topbar {
+  margin: var(--section-gap) var(--section-gap) 0;
+  border-radius: var(--section-radius);
   background: #dbf6e9;
   color: #2c2c2c;
   font-size: var(--fs-sm);
@@ -480,15 +482,18 @@ main:focus {
 /* ---------- En-tête ---------- */
 .site-header {
   position: sticky;
-  top: 0;
+  top: var(--section-gap);
   z-index: 50;
+  /* Bloc détaché des bords, comme les sections et le footer */
+  margin-inline: var(--section-gap);
+  border-radius: var(--section-radius);
   background: rgb(255 255 255 / 0.94);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   transition: box-shadow 0.25s ease;
 }
 .site-header.is-scrolled {
-  box-shadow: 0 1px 0 var(--line);
+  box-shadow: 0 0 0 1px var(--line);
 }
 .site-header__inner {
   display: flex;
@@ -835,6 +840,8 @@ body.has-search .site-header {
   }
   body.has-mega .site-header {
     background: var(--white);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
   }
 }
 
@@ -858,6 +865,7 @@ body.has-search .site-header {
   padding-block: clamp(1.75rem, 3vw, 2.5rem);
   background: var(--white);
   border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--section-radius) var(--section-radius);
   animation: drop 0.25s var(--ease);
 }
 @keyframes drop {
@@ -1402,6 +1410,9 @@ body.has-search .site-header {
 /* ---------- Sections ---------- */
 .section {
   padding-block: var(--space-section);
+  /* Chaque section est un bloc détaché du bord, comme le footer */
+  margin: var(--section-gap);
+  border-radius: var(--section-radius);
 }
 .section--sky {
   background: var(--sky);
@@ -1465,6 +1476,8 @@ body.has-search .site-header {
 /* ---------- Héros (accueil) ---------- */
 .hero {
   position: relative;
+  margin: var(--section-gap);
+  border-radius: var(--section-radius);
   padding-top: clamp(2.5rem, 6vw, 5rem);
   background: #003A76;
   background: linear-gradient(117deg, rgba(0, 58, 118, 1) 29%, rgba(0, 92, 213, 1) 100%);
@@ -2200,10 +2213,10 @@ body.has-search .site-header {
   overflow-x: clip;
 }
 .folders {
-  --folder-top: var(--header-h);
+  --folder-top: calc(var(--header-h) + var(--section-gap));
   --folder-step: 3.25rem;
   /* Distance entre le bord du conteneur et le bord de l'écran */
-  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  --bleed: max(var(--gutter), (100vw - 2 * var(--section-gap) - var(--container)) / 2);
   --flare: 3.5rem;
   display: grid;
   margin-top: clamp(2.5rem, 5vw, 4rem);
@@ -2231,7 +2244,7 @@ body.has-search .site-header {
   .folder + .folder {
     margin-top: calc((var(--i) - var(--n) - 1) * var(--folder-step));
   }
-  .folder:not(:last-child) .folder__sheet {
+  .folder__sheet {
     min-height: var(--sheet-h, auto);
   }
 }
@@ -2328,6 +2341,7 @@ body.has-search .site-header {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: clamp(2rem, 6vw, 6rem);
   align-items: start;
+  align-content: center;
   padding-top: clamp(2.5rem, 5vw, 4.5rem);
   padding-bottom: clamp(3rem, 6vw, 5.5rem);
 }
@@ -2611,17 +2625,29 @@ body.has-search .site-header {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+/* Même style que les puces « Votre besoin » : mono, majuscules, fonds colorés */
 .tags li {
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  background: var(--sky);
-  color: var(--ink);
-  font-weight: 600;
-  font-size: var(--fs-sm);
+  --tag-bg: var(--sun);
+  --tag-fg: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
 }
-.section--sky .tags li {
-  background: var(--white);
-}
+.tags li:nth-child(7n + 2) { --tag-bg: var(--mint); }
+.tags li:nth-child(7n + 3) { --tag-bg: var(--blue); --tag-fg: var(--white); }
+.tags li:nth-child(7n + 4) { --tag-bg: var(--sky-2); }
+.tags li:nth-child(7n + 5) { --tag-bg: var(--ink); --tag-fg: var(--white); }
+.tags li:nth-child(7n + 6) { --tag-bg: var(--mint-soft); }
+.tags li:nth-child(7n + 7) { --tag-bg: var(--sun-soft); }
 
 @media (max-width: 860px) {
   .team {
@@ -3447,8 +3473,8 @@ body.has-search .site-header {
   text-decoration: none;
 }
 .tags a:hover {
-  color: var(--blue);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .note a {
   color: var(--ink);
@@ -3468,8 +3494,8 @@ body.has-search .site-header {
 /* ---------- Pied de page ---------- */
 .site-footer {
   position: relative;
-  
-
+  margin: var(--section-gap);
+  border-radius: var(--section-radius);
   background: var(--ink-deep);
   color: #b9cce6;
   font-size: var(--fs-sm);
