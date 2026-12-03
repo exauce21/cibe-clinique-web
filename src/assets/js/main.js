@@ -451,3 +451,22 @@ document.querySelectorAll('[data-carousel]').forEach((root) => {
   addEventListener('resize', update);
   update();
 });
+
+
+/* ---------- Dossiers empilés : même hauteur pour toutes les fiches ----------
+   Indispensable pour que la pile reste en place jusqu'au dernier dossier. */
+(() => {
+  const root = document.querySelector('.folders');
+  if (!root) return;
+  const sheets = [...root.querySelectorAll('.folder__sheet')];
+  const mq = matchMedia('(min-width: 861px) and (min-height: 721px)');
+  const equalize = () => {
+    root.style.removeProperty('--sheet-h');
+    if (!mq.matches) return;
+    const h = Math.max(...sheets.map((s) => s.offsetHeight));
+    root.style.setProperty('--sheet-h', `${h}px`);
+  };
+  equalize();
+  addEventListener('load', equalize);
+  addEventListener('resize', equalize);
+})();
