@@ -451,3 +451,4 @@ document.querySelectorAll('[data-carousel]').forEach((root) => {
   addEventListener('resize', update);
   update();
 });
+

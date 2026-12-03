@@ -2194,47 +2194,72 @@ body.has-search .site-header {
   }
 }
 
-/* ---------- Services en dossiers empilés au scroll ---------- */
+/* ---------- Services en dossiers empilés au scroll (pleine largeur) ---------- */
+.section--folders {
+  padding-bottom: 0;
+  overflow-x: clip;
+}
 .folders {
-  --folder-top: calc(var(--header-h) + 1rem);
-  --folder-step: 3rem;
-  --tab-shift: clamp(7rem, 15%, 11.5rem);
+  --folder-top: var(--header-h);
+  --folder-step: 3.25rem;
+  /* Distance entre le bord du conteneur et le bord de l'écran */
+  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  --flare: 3.5rem;
   display: grid;
-  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-inline: calc(-1 * var(--bleed));
 }
 .folder {
   position: sticky;
   top: calc(var(--folder-top) + var(--i) * var(--folder-step));
 }
+/* Chaque onglet chevauche le bas du dossier précédent : les dossiers
+   sont superposés, sans bande de fond de section entre eux */
+.folder + .folder {
+  margin-top: calc(-1 * var(--folder-step));
+}
+/* Onglet : trapèze aux côtés évasés, tous alignés au même endroit */
 .folder__tab {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  width: fit-content;
+  justify-content: center;
+  width: clamp(15rem, 28vw, 26rem);
   height: var(--folder-step);
-  margin-left: calc(var(--i) * var(--tab-shift));
-  padding: 0 1.4rem 0 1.1rem;
-  border-radius: var(--r-md) var(--r-md) 0 0;
-  font-weight: 650;
+  margin: 0 0 -1px max(0px, var(--bleed) - var(--flare) + 1rem);
+  padding: 0 calc(var(--flare) + 0.5rem);
+  font-weight: 600;
   white-space: nowrap;
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 48' preserveAspectRatio='none'%3E%3Cpath d='M0 48C14 48 20 42 23 32L30 6C31 2 34 0 38 0H56V48Z'/%3E%3C/svg%3E") left / var(--flare) 100% no-repeat,
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--flare) + 2px) 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 48' preserveAspectRatio='none'%3E%3Cpath d='M56 48C42 48 36 42 33 32L26 6C25 2 22 0 18 0H0V48Z'/%3E%3C/svg%3E") right / var(--flare) 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 48' preserveAspectRatio='none'%3E%3Cpath d='M0 48C14 48 20 42 23 32L30 6C31 2 34 0 38 0H56V48Z'/%3E%3C/svg%3E") left / var(--flare) 100% no-repeat,
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--flare) + 2px) 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 48' preserveAspectRatio='none'%3E%3Cpath d='M56 48C42 48 36 42 33 32L26 6C25 2 22 0 18 0H0V48Z'/%3E%3C/svg%3E") right / var(--flare) 100% no-repeat;
 }
-/* Une couleur de fond par dossier */
+/* Une couleur de fond par dossier, du plus clair au plus foncé */
 .folder {
   --folder-bg: var(--white);
   --folder-title: var(--ink);
   --folder-text: var(--muted);
-  --folder-num: var(--sky);
+  --folder-check: var(--mint-soft);
 }
-.folder:nth-child(2) { --folder-bg: var(--mint-soft); --folder-num: var(--white); }
-.folder:nth-child(3) { --folder-bg: var(--sun-soft); --folder-num: var(--white); }
-.folder:nth-child(4) { --folder-bg: var(--sky-2); --folder-num: var(--white); }
+.folder:nth-child(2) { --folder-bg: var(--mint-soft); --folder-check: var(--white); }
+.folder:nth-child(3) { --folder-bg: var(--mint); --folder-text: var(--ink); --folder-check: rgb(255 255 255 / 0.6); }
+.folder:nth-child(4) { --folder-bg: var(--sky-2); --folder-check: var(--white); }
 .folder:nth-child(5) {
+  --folder-bg: var(--blue);
+  --folder-title: var(--white);
+  --folder-text: #dce8fb;
+  --folder-check: rgb(255 255 255 / 0.16);
+}
+.folder:nth-child(6) {
   --folder-bg: var(--ink);
   --folder-title: var(--white);
   --folder-text: #c7d8ee;
-  --folder-num: rgb(255 255 255 / 0.14);
+  --folder-check: rgb(255 255 255 / 0.14);
 }
-.folder:nth-child(6) { --folder-bg: var(--sun); --folder-text: var(--ink); --folder-num: var(--white); }
 .folder__tab,
 .folder__sheet {
   background: var(--folder-bg);
@@ -2243,35 +2268,17 @@ body.has-search .site-header {
 .folder__body h3 { color: var(--folder-title); }
 .folder__body p,
 .folder__body .checklist li { color: var(--folder-text); }
-.folder:nth-child(5) .folder__num,
-.folder:nth-child(5) .link-arrow { color: var(--white); }
-.folder:nth-child(5) .checklist .icon { background: rgb(255 255 255 / 0.14); color: var(--mint); }
-.folder:nth-child(6) .checklist .icon { background: rgb(255 255 255 / 0.6); }
-.folder:nth-child(6) .link-arrow { color: var(--ink); }
+.folder .checklist .icon { background: var(--folder-check); }
+.folder:nth-child(n + 5) .link-arrow { color: var(--white); }
+.folder:nth-child(n + 5) .checklist .icon { color: var(--mint); }
+.folder:nth-child(3) .link-arrow { color: var(--ink); }
 
-.folder__num {
-  display: grid;
-  place-items: center;
-  min-width: 1.7rem;
-  height: 1.4rem;
-  padding: 0 6px;
-  border-radius: 6px;
-  font-family: var(--font-mono);
-  background: var(--folder-num);
-  color: var(--blue);
-  font-size: var(--fs-xs);
-  font-weight: 400;
-}
 .folder__sheet {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(1.75rem, 4vw, 3.5rem);
   align-items: center;
-  padding: clamp(1.25rem, 2.5vw, 2rem);
-  border-radius: var(--r-xl);
-}
-.folder:first-child .folder__sheet {
-  border-top-left-radius: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--bleed) calc(clamp(2rem, 4vw, 3.5rem) + var(--folder-step));
 }
 .folder__media img {
   width: 100%;
@@ -2289,6 +2296,9 @@ body.has-search .site-header {
 .folder__body h3 {
   font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem);
 }
+.folder:last-child .folder__sheet {
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
 
 /* Écrans bas ou étroits : pas d'empilement (le contenu ne tiendrait pas) */
 @media (max-width: 860px), (max-height: 720px) {
@@ -2298,14 +2308,16 @@ body.has-search .site-header {
 }
 @media (max-width: 860px) {
   .folders {
-    --tab-shift: 0px;
+    --flare: 2.5rem;
+    --folder-step: 2.75rem;
   }
   .folder__tab {
+    width: fit-content;
+    min-width: 12rem;
     font-size: var(--fs-sm);
   }
   .folder__sheet {
     grid-template-columns: minmax(0, 1fr);
-    border-top-left-radius: 0;
   }
   .folder__media img {
     max-height: none;
