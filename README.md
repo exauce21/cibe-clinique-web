@@ -28,7 +28,7 @@ cibe-clinique-web/
 ├── logo/                  logos d'origine
 └── src/
     ├── site.json          coordonnées, réseaux sociaux, URL du site ← à modifier ici
-    ├── layout.html        gabarit commun (<head>, SEO, données structurées)
+    ├── layout.html        gabarit commun (<head>, balises SEO et réseaux sociaux)
     ├── partials/          en-tête, pied de page, icônes, symbole du logo
     ├── pages/             une page = un fichier
     │   ├── index.html     Accueil
@@ -51,6 +51,11 @@ cibe-clinique-web/
   via `{{site.phone}}`, `{{site.email}}`, etc.
 - **Texte d'une page** : `src/pages/<page>.html`. Le bloc `<!--meta {...} -->` en tête
   définit le titre, la description (SEO) et l'entrée de menu active.
+  Gardez le titre sous 60 caractères et la description entre 120 et 160.
+  `"noindex": true` exclut la page des moteurs de recherche et du sitemap.
+  Les données structurées schema.org (clinique, site, fil d'Ariane, FAQ) sont
+  générées par `build.mjs` (fonction `structuredData`) : une FAQ en `<details>`
+  est détectée automatiquement.
 - **Menu et pied de page** : `src/partials/header.html` et `footer.html`.
 - **Couleurs, typographie, arrondis** : variables `:root` en tête de `main.css`.
 

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{page.title}}</title>
   <meta name="description" content="{{page.description}}">
+  <meta name="robots" content="{{page.robots}}">
   <link rel="canonical" href="{{page.url}}">
   <meta name="theme-color" content="#003a76">
 
@@ -15,7 +16,15 @@
   <meta property="og:description" content="{{page.description}}">
   <meta property="og:url" content="{{page.url}}">
   <meta property="og:image" content="{{site.url}}/{{page.ogImage}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{page.ogAlt}}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{page.title}}">
+  <meta name="twitter:description" content="{{page.description}}">
+  <meta name="twitter:image" content="{{site.url}}/{{page.ogImage}}">
+  <meta name="geo.region" content="CF">
+  <meta name="geo.placename" content="{{site.district}}, {{site.city}}">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
@@ -26,28 +35,7 @@
   <link rel="stylesheet" href="assets/css/main.css">
   <script src="assets/js/main.js" defer></script>
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-    "name": "{{site.name}}",
-    "slogan": "{{site.slogan}}",
-    "url": "{{site.url}}",
-    "logo": "{{site.url}}/assets/logo/logo-cibe.svg",
-    "image": "{{site.url}}/{{site.ogImage}}",
-    "telephone": "{{site.phone}}",
-    "email": "{{site.email}}",
-    "foundingDate": "2026-02-26",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "{{site.street}}, {{site.district}}",
-      "addressLocality": "{{site.city}}",
-      "addressCountry": "CF"
-    },
-    "medicalSpecialty": ["Pediatric", "Cardiovascular", "Endocrine", "Gynecologic", "Obstetric", "Neurologic", "Renal", "Dentistry", "Emergency", "LaboratoryScience", "Pharmacy"],
-    "sameAs": ["{{site.facebook}}", "{{site.instagram}}", "{{site.linkedin}}"]
-  }
-  </script>
+  <script type="application/ld+json">{{page.jsonld}}</script>
 </head>
 <body class="{{page.bodyClass}}">
   {{> icons}}
