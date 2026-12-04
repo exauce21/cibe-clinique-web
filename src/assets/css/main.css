@@ -65,7 +65,7 @@
   --header-h: 84px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --section-gap: clamp(0.5rem, 1.2vw, 1rem);
-  --section-radius: 12px;
+  --section-radius: 0;
 }
 
 /* ---------- Base ---------- */
@@ -2271,21 +2271,22 @@ body.has-search .site-header {
   --folder-text: var(--muted);
   --folder-check: var(--mint-soft);
 }
-.folder:nth-child(2) { --folder-bg: var(--mint-soft); --folder-check: var(--white); }
-.folder:nth-child(3) { --folder-bg: var(--mint); --folder-text: var(--ink); --folder-check: rgb(255 255 255 / 0.6); }
-.folder:nth-child(4) { --folder-bg: var(--sky-2); --folder-check: var(--white); }
-.folder:nth-child(5) {
+/* Ordre des couleurs : blanc, bleu, bleu nuit, bleu clair, vert clair, vert */
+.folder:nth-child(2) {
   --folder-bg: var(--blue);
   --folder-title: var(--white);
   --folder-text: #dce8fb;
   --folder-check: rgb(255 255 255 / 0.16);
 }
-.folder:nth-child(6) {
+.folder:nth-child(3) {
   --folder-bg: var(--ink);
   --folder-title: var(--white);
   --folder-text: #c7d8ee;
   --folder-check: rgb(255 255 255 / 0.14);
 }
+.folder:nth-child(4) { --folder-bg: #b3d4ff; --folder-text: var(--ink); --folder-check: rgb(255 255 255 / 0.65); }
+.folder:nth-child(5) { --folder-bg: #c4fde1; --folder-text: var(--ink); --folder-check: var(--white); }
+.folder:nth-child(6) { --folder-bg: var(--mint); --folder-text: var(--ink); --folder-check: rgb(255 255 255 / 0.6); }
 .folder__tab,
 .folder__sheet {
   background: var(--folder-bg);
@@ -2295,9 +2296,9 @@ body.has-search .site-header {
 .folder__body p,
 .folder__body .checklist li { color: var(--folder-text); }
 .folder .checklist .icon { background: var(--folder-check); }
-.folder:is(:nth-child(5), :nth-child(6)) .link-arrow { color: var(--white); }
-.folder:is(:nth-child(5), :nth-child(6)) .checklist .icon { color: var(--mint); }
-.folder:nth-child(3) .link-arrow { color: var(--ink); }
+.folder:is(:nth-child(2), :nth-child(3)) .link-arrow { color: var(--white); }
+.folder:is(:nth-child(2), :nth-child(3)) .checklist .icon { color: var(--mint); }
+.folder:is(:nth-child(4), :nth-child(5), :nth-child(6)) .link-arrow { color: var(--ink); }
 
 .folder__sheet {
   display: grid;
