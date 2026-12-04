@@ -470,3 +470,55 @@ document.querySelectorAll('[data-carousel]').forEach((root) => {
   addEventListener('load', equalize);
   addEventListener('resize', equalize);
 })();
+
+
+/* ---------- Animations d'apparition au défilement (toutes les pages) ----------
+   Les éléments sont repérés automatiquement : aucun attribut à ajouter dans le HTML.
+   Les grilles et listes apparaissent en cascade, élément par élément. */
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const GRIDS = [
+    '.spec-grid', '.commitments', '.facilities', '.roles', '.info-cards', '.timeline',
+    '.don-uses', '.don-ways', '.figures', '.mosaic', '.faq', '.need-tags', '.tags',
+    '.services', '.checklist', '.form-grid', '.contact-list', '.exam-list',
+    '.site-footer__top',
+  ].join(',');
+  const SKIP = '.folders, .hero, .page-hero, [aria-live], .form-status, script, style, [hidden]';
+  const items = new Set();
+
+  const tag = (el, i = 0) => {
+    el.setAttribute('data-reveal', '');
+    el.style.setProperty('--reveal-d', `${Math.min(i, 8) * 70}ms`);
+    items.add(el);
+  };
+  const walk = (el) => {
+    if (el.matches(SKIP)) return;
+    if (el.matches(GRIDS)) { [...el.children].forEach((c, i) => tag(c, i)); return; }
+    if (el.querySelector(GRIDS)) { [...el.children].forEach(walk); return; }
+    tag(el);
+  };
+
+  document.querySelectorAll('main .section > .container, main .section:not(:has(> .container))')
+    .forEach((c) => [...c.children].forEach(walk));
+  document.querySelectorAll('.folder__media, .folder__body, .folders .needs-split__head, .folders .needs-split__side')
+    .forEach((el) => tag(el));
+  document.querySelectorAll('.site-footer .container > *').forEach(walk);
+
+  document.documentElement.classList.add('has-reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.classList.add('is-in');
+      io.unobserve(el);
+      /* Une fois l'animation finie, on rend la main aux transitions propres à l'élément (survol…) */
+      setTimeout(() => {
+        el.removeAttribute('data-reveal');
+        el.classList.remove('is-in');
+        el.style.removeProperty('--reveal-d');
+      }, 1700 + (parseInt(el.style.getPropertyValue('--reveal-d'), 10) || 0));
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  items.forEach((el) => io.observe(el));
+})();
