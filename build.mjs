@@ -83,6 +83,102 @@ function indexPage(html, file, meta) {
     .filter((e) => e.title);
 }
 
+/* ---------- Données structurées (schema.org, JSON-LD) ----------
+ * Un graphe par page : la clinique, le site, la page, son fil d'Ariane et, s'il y en a, sa FAQ. */
+const decode = (t) => t.replace(/<[^>]+>/g, ' ').replace(/&(#?\w+);/g, (m, e) => ENTITIES[e] ?? m).replace(/\s+/g, ' ').trim();
+
+function structuredData(site, page, meta, body) {
+  const clinicId = `${site.url}/#clinique`;
+  const siteId = `${site.url}/#site`;
+  const clinic = {
+    '@type': 'MedicalClinic',
+    '@id': clinicId,
+    name: site.name,
+    alternateName: 'CiBe Clinique',
+    slogan: site.slogan,
+    description: site.description,
+    url: `${site.url}/`,
+    logo: `${site.url}/assets/logo/logo-cibe.svg`,
+    image: `${site.url}/${site.ogImage}`,
+    telephone: [site.phone, site.phone2],
+    email: site.email,
+    foundingDate: '2026-02-26',
+    isAcceptingNewPatients: true,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: `${site.street}, ${site.district}`,
+      addressLocality: site.city,
+      addressCountry: 'CF',
+    },
+    areaServed: [
+      { '@type': 'City', name: 'Bangui' },
+      { '@type': 'Place', name: 'Bimbo' },
+    ],
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${site.mapQuery}`,
+    medicalSpecialty: ['PrimaryCare', 'Pediatric', 'Cardiovascular', 'Endocrine', 'Gynecologic', 'Obstetric', 'Neurologic', 'Renal', 'Dentistry', 'Emergency', 'LaboratoryScience', 'Pharmacy'],
+    availableService: [
+      'Médecine générale', 'Pédiatrie', 'Cardiologie', 'Diabétologie', 'Gynécologie-obstétrique', 'Neurologie',
+      'Néphrologie', 'Médecine dentaire', 'Urgences', 'Maternité', 'Laboratoire d\'analyses', 'Échographie',
+      'Électrocardiogramme (ECG)', 'MAPA', 'Hospitalisation', 'Pharmacie',
+    ].map((name) => ({ '@type': 'MedicalProcedure', name })),
+    sameAs: [site.facebook, site.instagram, site.linkedin].filter(Boolean),
+  };
+  const website = {
+    '@type': 'WebSite',
+    '@id': siteId,
+    url: `${site.url}/`,
+    name: site.name,
+    inLanguage: 'fr',
+    publisher: { '@id': clinicId },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${site.url}/recherche.html?q={search_term_string}` },
+      'query-input': 'required name=search_term_string',
+    },
+  };
+  const webpage = {
+    '@type': page.file === 'contact.html' ? 'ContactPage' : page.file === 'clinique.html' ? 'AboutPage' : 'WebPage',
+    '@id': `${page.url}#page`,
+    url: page.url,
+    name: page.title,
+    description: page.description,
+    inLanguage: 'fr',
+    isPartOf: { '@id': siteId },
+    about: { '@id': clinicId },
+    primaryImageOfPage: `${site.url}/${page.ogImage}`,
+  };
+  const graph = [clinic, website, webpage];
+
+  if (page.file !== 'index.html') {
+    const crumb = body.match(/<span aria-current="page">([\s\S]*?)<\/span>/);
+    const label = crumb ? decode(crumb[1]) : page.title.split('|')[0].trim();
+    webpage.breadcrumb = { '@id': `${page.url}#ariane` };
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${page.url}#ariane`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${site.url}/` },
+        { '@type': 'ListItem', position: 2, name: label, item: page.url },
+      ],
+    });
+  }
+
+  const faq = [...body.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<div class="faq__answer">([\s\S]*?)<\/div>\s*<\/details>/g)];
+  if (faq.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${page.url}#faq`,
+      isPartOf: { '@id': `${page.url}#page` },
+      mainEntity: faq.map(([, q, a]) => ({
+        '@type': 'Question',
+        name: decode(q),
+        acceptedAnswer: { '@type': 'Answer', text: decode(a) },
+      })),
+    });
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c');
+}
+
 async function build() {
   const t0 = Date.now();
   const site = JSON.parse(await readFile(join(SRC, 'site.json'), 'utf8'));
@@ -113,17 +209,21 @@ async function build() {
       nav: meta.nav || '',
       bodyClass: meta.bodyClass || '',
       ogImage: meta.ogImage || site.ogImage,
+      ogAlt: meta.ogAlt || `${site.name}, clinique privée à ${site.district}, ${site.city}`,
+      robots: meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1',
       url: `${site.url}/${slug}`,
       file,
     };
     const ctx = { site, page };
+    page.jsonld = structuredData(site, page, meta, render(body, ctx, partials));
     let html = render(layout.replace('{{content}}', () => body), ctx, partials);
     if (page.nav) {
       html = html.replaceAll(`data-nav="${page.nav}"`, `data-nav="${page.nav}" aria-current="page"`);
     }
     await writeFile(join(DIST, file), html);
     if (!meta.noindex) {
-      urls.push(page.url);
+      const { mtime } = await stat(join(SRC, 'pages', file));
+      urls.push({ loc: page.url, lastmod: mtime.toISOString().slice(0, 10), home: file === 'index.html' });
       searchIndex.push(...indexPage(render(body, ctx, partials), file, meta));
     }
   }
@@ -134,14 +234,18 @@ async function build() {
     `window.SEARCH_INDEX = ${JSON.stringify(searchIndex)};\n`
   );
 
-  const today = new Date().toISOString().slice(0, 10);
+  /* Sitemap : accueil en premier, date de dernière modification réelle de chaque page */
+  urls.sort((a, b) => b.home - a.home);
   await writeFile(
     join(DIST, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-      .map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`)
+      .map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`)
       .join('\n')}\n</urlset>\n`
   );
-  await writeFile(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+  await writeFile(
+    join(DIST, 'robots.txt'),
+    `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`
+  );
 
   console.log(`✓ ${pages.length} pages construites dans dist/, ${searchIndex.length} entrées de recherche (${Date.now() - t0} ms)`);
 }
