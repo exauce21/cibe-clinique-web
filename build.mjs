@@ -17,6 +17,7 @@
 import { readFile, writeFile, mkdir, readdir, cp, rm, stat } from 'node:fs/promises';
 import { watch } from 'node:fs';
 import { createServer } from 'node:http';
+import { execFile } from 'node:child_process';
 import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -82,6 +83,8 @@ function indexPage(html, file, meta) {
     })
     .filter((e) => e.title);
 }
+
+const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* ---------- Données structurées (schema.org, JSON-LD) ----------
  * Un graphe par page : la clinique, le site, la page, son fil d'Ariane et, s'il y en a, sa FAQ. */
@@ -193,38 +196,41 @@ async function build() {
     try { await cp(join(SRC, f), join(DIST, f)); } catch { /* facultatif */ }
   }
 
-  const pages = (await readdir(join(SRC, 'pages'))).filter((f) => f.endsWith('.html'));
+  const jobs = [];
+  for (const file of (await readdir(join(SRC, 'pages'))).filter((f) => f.endsWith('.html'))) {
+    const raw = await readFile(join(SRC, 'pages', file), 'utf8');
+    const m = raw.match(/^<!--meta\s*([\s\S]*?)-->\s*/);
+    const { mtime } = await stat(join(SRC, 'pages', file));
+    jobs.push({ file, meta: m ? JSON.parse(m[1]) : {}, body: m ? raw.slice(m[0].length) : raw, lastmod: mtime.toISOString().slice(0, 10) });
+  }
+
   const urls = [];
   const searchIndex = [];
 
-  for (const file of pages) {
-    const raw = await readFile(join(SRC, 'pages', file), 'utf8');
-    const m = raw.match(/^<!--meta\s*([\s\S]*?)-->\s*/);
-    const meta = m ? JSON.parse(m[1]) : {};
-    const body = m ? raw.slice(m[0].length) : raw;
+  for (const { file, meta, body, lastmod } of jobs) {
     const slug = file === 'index.html' ? '' : file;
     const page = {
-      title: meta.title || site.name,
-      description: meta.description || site.description,
+      title: esc(meta.title || site.name),
+      description: esc(meta.description || site.description),
       nav: meta.nav || '',
       bodyClass: meta.bodyClass || '',
       ogImage: meta.ogImage || site.ogImage,
-      ogAlt: meta.ogAlt || `${site.name}, clinique privée à ${site.district}, ${site.city}`,
+      ogAlt: esc(meta.ogAlt || `${site.name}, clinique privée à ${site.district}, ${site.city}`),
       robots: meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1',
       url: `${site.url}/${slug}`,
       file,
     };
     const ctx = { site, page };
-    page.jsonld = structuredData(site, page, meta, render(body, ctx, partials));
+    const content = render(body, ctx, partials);
+    page.jsonld = structuredData(site, { ...page, title: meta.title || site.name, description: meta.description || site.description }, meta, content);
     let html = render(layout.replace('{{content}}', () => body), ctx, partials);
     if (page.nav) {
       html = html.replaceAll(`data-nav="${page.nav}"`, `data-nav="${page.nav}" aria-current="page"`);
     }
     await writeFile(join(DIST, file), html);
     if (!meta.noindex) {
-      const { mtime } = await stat(join(SRC, 'pages', file));
-      urls.push({ loc: page.url, lastmod: mtime.toISOString().slice(0, 10), home: file === 'index.html' });
-      searchIndex.push(...indexPage(render(body, ctx, partials), file, meta));
+      urls.push({ loc: page.url, lastmod, home: file === 'index.html' });
+      searchIndex.push(...indexPage(content, file, meta));
     }
   }
 
@@ -247,7 +253,7 @@ async function build() {
     `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`
   );
 
-  console.log(`✓ ${pages.length} pages construites dans dist/, ${searchIndex.length} entrées de recherche (${Date.now() - t0} ms)`);
+  console.log(`✓ ${jobs.length} pages construites dans dist/, ${searchIndex.length} entrées de recherche (${Date.now() - t0} ms)`);
 }
 
 const MIME = {
@@ -278,11 +284,20 @@ function serve(port = Number(process.env.PORT) || 4173) {
 await build();
 
 if (args.has('--watch')) {
+  /* Chaque reconstruction lance un nouveau processus « node build.mjs » : les modifications
+     de build.mjs lui-même sont donc prises en compte sans redémarrer le serveur. */
   let timer;
-  watch(SRC, { recursive: true }, () => {
+  const rebuild = () => {
     clearTimeout(timer);
-    timer = setTimeout(() => build().catch((e) => console.error('✗', e.message)), 120);
-  });
-  console.log('… surveillance de src/ active');
+    timer = setTimeout(() => {
+      execFile(process.execPath, [fileURLToPath(import.meta.url)], (err, stdout, stderr) => {
+        if (err) console.error('✗', (stderr || err.message).trim());
+        else process.stdout.write(stdout);
+      });
+    }, 120);
+  };
+  watch(SRC, { recursive: true }, rebuild);
+  watch(fileURLToPath(import.meta.url), rebuild);
+  console.log('… surveillance de src/ et de build.mjs active');
 }
 if (args.has('--serve') || args.has('--watch')) serve();
