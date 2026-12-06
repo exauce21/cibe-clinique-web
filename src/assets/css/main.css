@@ -3790,9 +3790,87 @@ body.has-search .site-header {
   place-items: center;
   text-align: center;
 }
-.not-found img {
-  width: 120px;
-  margin: 0 auto 2rem;
+/* Illustration 404 : le « 0 » est le pavillon d'un stéthoscope */
+.nf-art {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+  margin: 0 auto 1.5rem;
+  overflow: visible;
+}
+.nf-art__digit {
+  font-family: var(--font-body);
+  font-size: 220px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.nf-art__shadow {
+  fill: var(--sky-2);
+}
+.nf-art__tube {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nf-art__tube--ear {
+  stroke: var(--ink);
+  stroke-width: 9;
+}
+.nf-art__tip {
+  fill: var(--sun);
+}
+.nf-art__stem {
+  fill: var(--ink);
+}
+.nf-art__ring {
+  fill: var(--white);
+  stroke: var(--blue);
+  stroke-width: 18;
+}
+.nf-art__face {
+  fill: var(--mint-soft);
+}
+.nf-art__cross {
+  stroke: var(--mint);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+.nf-art__dot--mint {
+  fill: var(--mint);
+}
+.nf-art__dot--blue {
+  fill: var(--blue);
+}
+.nf-art__spark {
+  stroke: var(--sun);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.nf-art__scope {
+  transform-box: view-box;
+  transform-origin: 150px 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nf-art__scope {
+    animation: nf-swing 3.2s ease-in-out infinite;
+  }
+  .nf-art__spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nf-twinkle 2.4s ease-in-out infinite;
+  }
+}
+@keyframes nf-swing {
+  0%, 100% { rotate: -2.5deg; }
+  50% { rotate: 2.5deg; }
+}
+@keyframes nf-twinkle {
+  0%, 100% { scale: 1; opacity: 1; }
+  50% { scale: 0.6; opacity: 0.5; }
 }
 .not-found p {
   margin: 1rem auto 0;
