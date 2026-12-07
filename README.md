@@ -105,7 +105,7 @@ Ces éléments ont été rédigés à partir du cahier des charges et doivent ê
 2. **Slogan** : le site utilise « Tous pour la santé. Tout proche de vous ! »
    (cahier de demande) ; le logo porte « Tous pour notre santé ».
 3. **Urgences « jour et nuit »** : déduit de l'organisation en gardes de jour et de nuit.
-4. **Second numéro** `+236 74 35 58 29`, repris du cahier des charges.
+4. **Numéros** : principal `+236 74 35 58 29`, secondaire `+236 70 00 22 63`.
 5. **Jours de consultation des spécialistes** et horaires d'ouverture (non affichés).
 6. **Moyens de paiement** (mobile money ?) et conventions avec employeurs ou assurances.
 7. **Lecture du symbole** proposée sur la page « La clinique ».
