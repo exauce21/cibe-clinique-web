@@ -479,7 +479,7 @@ document.querySelectorAll('[data-carousel]').forEach((root) => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const GRIDS = [
-    '.spec-grid', '.commitments', '.facilities', '.roles', '.info-cards', '.timeline',
+    '.spec-grid', '.commitments', '.facilities', '.roles', '.safety', '.info-cards', '.timeline',
     '.don-uses', '.don-ways', '.figures', '.mosaic', '.faq', '.need-tags', '.tags',
     '.services', '.checklist', '.form-grid', '.contact-list', '.exam-list',
     '.site-footer__top',
