@@ -2839,86 +2839,166 @@ body.has-search .site-header {
   }
 }
 
-/* Symbole du logo expliqué */
-.symbol-card {
+/* Pastille d'icône réutilisable */
+.chip-icon {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 2rem;
-  align-items: center;
-  padding: clamp(1.75rem, 4vw, 2.75rem);
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   background: var(--sky);
-  border-radius: var(--r-xl);
-  box-shadow: var(--shadow-sm);
+  color: var(--blue);
 }
-.symbol-card img {
+.chip-icon .icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.chip-icon--sun { background: var(--sun); color: var(--ink); }
+.chip-icon--blue { background: var(--blue); color: var(--white); }
+.chip-icon--mint { background: var(--mint); color: var(--ink); }
+.chip-icon--ink { background: var(--ink); color: var(--mint); }
+
+/* La clinique : histoire en mosaïque */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    "main symbol"
+    "main motto";
+  gap: 1rem;
+}
+.story__main {
+  grid-area: main;
+  align-self: center;
+  padding-right: clamp(0rem, 4vw, 3rem);
+}
+.story__main > * + * {
+  margin-top: 1.1rem;
+}
+.story__main p:not(.eyebrow, .lead) {
+  max-width: 56ch;
+}
+.story__symbol {
+  grid-area: symbol;
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--r-lg);
+  background: var(--sky);
+}
+.story__symbol img {
   width: 100%;
 }
-.symbol-card p {
-  color: var(--muted);
-  margin-top: 0.75rem;
+.story__symbol h3 {
+  font-size: 1.35rem;
 }
-@media (max-width: 560px) {
-  .symbol-card {
+.story__symbol p {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.story__motto {
+  grid-area: motto;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--r-lg);
+  background: var(--ink);
+  color: #c7d8ee;
+}
+.story__motto blockquote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem);
+  line-height: 1.15;
+  color: var(--mint);
+}
+.story__motto figcaption {
+  margin-top: 0.9rem;
+  font-size: var(--fs-sm);
+}
+@media (max-width: 900px) {
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "main" "symbol" "motto";
+  }
+  .story__main {
+    padding-right: 0;
+    margin-bottom: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  .story__symbol {
     grid-template-columns: minmax(0, 1fr);
   }
-  .symbol-card img {
-    width: 120px;
+  .story__symbol img {
+    width: 88px;
   }
 }
 
-/* Engagements */
+/* Engagements : quatre cartes avec icône */
 .commitments {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: var(--r-xl);
-  overflow: hidden;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 .commitment {
-  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  border-radius: var(--r-lg);
   background: var(--white);
 }
 .commitment h3 {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 1.5rem;
+  margin-top: 1.25rem;
+  font-size: 1.4rem;
 }
 .commitment p {
-  margin-top: 0.8rem;
   color: var(--muted);
+  font-size: var(--fs-sm);
 }
-@media (max-width: 760px) {
+@media (max-width: 1100px) {
+  .commitments {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
   .commitments {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* Plateau technique */
+/* Plateau technique : tuiles translucides sur fond bleu nuit */
 .facilities {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.5rem 2rem;
+  gap: 1rem;
 }
 .facility {
-  border-top: 2px solid var(--ink);
-  padding-top: 1.25rem;
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  border-radius: var(--r-lg);
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  transition: background-color 0.25s ease;
+}
+.facility:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.facility .chip-icon {
+  margin-bottom: 0.75rem;
 }
 .facility h3 {
   font-size: 1.3rem;
+  color: var(--white);
 }
 .facility p {
-  margin-top: 0.5rem;
-  color: var(--muted);
-  font-size: var(--fs-sm);
-}
-.section--ink .facility {
-  border-color: var(--mint);
-}
-.section--ink .facility p {
   color: #b6cbe7;
+  font-size: var(--fs-sm);
 }
 @media (max-width: 900px) {
   .facilities {
@@ -2929,6 +3009,107 @@ body.has-search .site-header {
   .facilities {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Hygiène : photo + tuiles d'engagements */
+.hygiene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.hygiene__media img {
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+}
+.hygiene__body > * + * {
+  margin-top: 1.1rem;
+}
+.hygiene__body p:not(.eyebrow) {
+  max-width: 56ch;
+}
+.safety {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.75rem !important;
+}
+.safety li {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem 0.85rem 0.85rem;
+  border-radius: var(--r-lg);
+  background: var(--sky);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.safety .chip-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--white);
+}
+@media (max-width: 860px) {
+  .hygiene {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hygiene__media img {
+    aspect-ratio: 16 / 10;
+  }
+}
+@media (max-width: 480px) {
+  .safety {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Rejoindre l'équipe : bandeau vert */
+.join {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding: clamp(1.75rem, 4.5vw, 3.25rem);
+  border-radius: var(--r-lg);
+  background: var(--mint);
+  color: var(--ink);
+}
+.join h2 {
+  font-size: clamp(1.9rem, 1.3rem + 2vw, 2.9rem);
+}
+.join__txt p:not(.eyebrow) {
+  margin-top: 0.75rem;
+  max-width: 52ch;
+}
+.join__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0.6rem 0.6rem 1.6rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+.join__arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--ink);
+  transition: transform 0.25s var(--ease);
+}
+.join__go:hover .join__arrow {
+  transform: translateX(4px);
 }
 
 /* Rôles de l'équipe */
@@ -2952,6 +3133,28 @@ body.has-search .site-header {
 }
 .section--sky .role {
   background: var(--white);
+}
+.role .chip-icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 1.1rem;
+  border-radius: 12px;
+}
+.section--sky .role .chip-icon {
+  background: var(--sky);
+}
+.role--lead,
+.section--sky .role--lead {
+  background: var(--ink);
+}
+.role--lead h3 {
+  color: var(--white);
+}
+.role--lead p {
+  color: #c7d8ee;
+}
+.section--sky .role--lead .chip-icon {
+  background: var(--mint);
 }
 @media (max-width: 1000px) {
   .roles {
