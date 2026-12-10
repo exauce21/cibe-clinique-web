@@ -117,19 +117,31 @@
 
 <section class="section section--sky" id="plan" aria-labelledby="plan-title">
   <div class="container">
-    <div class="visit">
-      <div class="visit__info">
+    <div class="access">
+      <div class="access__map">
+        <iframe data-src="https://maps.google.com/maps?q={{site.mapQuery}}&amp;z=15&amp;output=embed" title="Plan d'accès à CiBé Clinique" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="access__card">
         <p class="eyebrow"><span class="dot dot--mint" aria-hidden="true"></span>Accès</p>
         <h2 id="plan-title">Plan d'accès</h2>
-        <p class="lead">{{site.street}}, {{site.district}}, {{site.city}}.</p>
-        <p>Si vous avez du mal à trouver la clinique, appelez-nous&nbsp;: nous vous guidons par téléphone.</p>
-        <div class="visit__actions">
-          <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query={{site.mapQuery}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Ouvrir dans Google Maps</a>
-          <a class="link-arrow" href="tel:{{site.phoneHref}}">Appeler la clinique <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <ul class="access__facts" role="list">
+          <li>
+            <span class="chip-icon chip-icon--blue" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
+            <span><small>Adresse</small>{{site.street}}, {{site.district}}, {{site.city}}</span>
+          </li>
+          <li>
+            <span class="chip-icon chip-icon--mint" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></span>
+            <span><small>Repère</small>À environ 200&nbsp;m de la Maison Prisca, quartier Cité LADA&nbsp;II</span>
+          </li>
+          <li>
+            <span class="chip-icon chip-icon--sun" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
+            <span><small>Vous êtes perdu&nbsp;?</small>Appelez-nous, nous vous guidons&nbsp;: <a href="tel:{{site.phoneHref}}">{{site.phone}}</a></span>
+          </li>
+        </ul>
+        <div class="access__actions">
+          <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination={{site.mapQuery}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Itinéraire</a>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query={{site.mapQuery}}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
         </div>
-      </div>
-      <div class="visit__map">
-        <iframe data-src="https://maps.google.com/maps?q={{site.mapQuery}}&amp;z=15&amp;output=embed" title="Plan d'accès à CiBé Clinique" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
   </div>
